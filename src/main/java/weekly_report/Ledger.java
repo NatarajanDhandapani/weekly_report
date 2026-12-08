@@ -44,8 +44,8 @@ public class Ledger {
 		LocalDate d1 = d.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
 		int a = Integer.parseInt(
 				d1.getYear() + ("00" + d1.getMonthValue()).substring(("00" + d1.getMonthValue()).length() - 2));
-		if (a <= 202603)
-			a = 202603;
+		if (a <= 202606)
+			a = 202606;
 		return "" + this.code + "~" + a;
 	}
 	public Integer week() {

@@ -1,6 +1,6 @@
 package weekly_report;
 
-//updated on 01.11.26 @ 19.00 pm
+//updated on 08.12.26 @ 10.00 am
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.text.ParseException;
@@ -155,29 +155,27 @@ public class franchisee {
 		font.setItalic(false);
 		rightAlignedbody.setAlignment(HorizontalAlignment.RIGHT);
 		rightAlignedbody.setFont(font);
-		String[] head = { "Code", "Customer", "ZM", "CSM",  "<Mar-26",
-				"Apr-26","May-26","Jun-26", "Jul-26","Aug-26","Sep-26", "Oct-26", "Nov-26", "Dec-26",  "Jan-27","Feb-27","Mar-27", "UAC", "Due", "Not Due", "Total",
-				"Plan-Oct", "Act 1-31" };
+		String[] head = { "Code", "Customer", "ZM", "CSM",  "<Jun-26", "Jul-26","Aug-26","Sep-26", "Oct-26", "Nov-26", "Dec-26",
+				"Jan-27","Feb-27","Mar-27","Apr-27","May-27","Jun-27", "UAC", "Due", "Not Due", "Total",
+				"Plan-Dec", "Act 1-8" };
 		Map<String, String> duedates = new LinkedHashMap<String, String>();
 		duedates.put("Code", "");
 		duedates.put("Name", "");
 		
-				
-		
-		duedates.put("Aug-1st", "21.08.26");
-		duedates.put("Aug-2nd", "28.08.26");
-		duedates.put("Aug-3rd", "07.09.26");
-		duedates.put("Aug-4th", "14.09.26");
-		
-		duedates.put("Sep-1st", "21.09.26");
-		duedates.put("Sep-2nd", "28.09.26");
-		duedates.put("Sep-3rd", "07.10.26");
-		duedates.put("Sep-4th", "14.10.26");
-		
-		duedates.put("Oct-1st", "21.10.26");
+				duedates.put("Oct-1st", "21.10.26");
 		duedates.put("Oct-2nd", "28.10.26");
 		duedates.put("Oct-3rd", "07.11.26");
 		duedates.put("Oct-4th", "14.11.26");
+		
+		duedates.put("Nov-1st", "21.11.26");
+		duedates.put("Nov-2nd", "28.11.26");
+		duedates.put("Nov-3rd", "07.12.26");
+		duedates.put("Nov-4th", "14.12.26");
+		
+		duedates.put("Dec-1st", "21.12.26");
+		duedates.put("Dec-2nd", "28.12.26");
+		duedates.put("Jan-3rd", "07.01.27");
+		duedates.put("Jan-4th", "14.01.27");
 		
 		
 		Set<String> head1 = new LinkedHashSet<String>(duedates.keySet());
@@ -191,8 +189,8 @@ public class franchisee {
 		boolean uac = false;
 		SimpleDateFormat ft = new SimpleDateFormat("dd.MM.yyyy");
 		ZoneId defaultZoneId = ZoneId.systemDefault();
-		String notduefm = "15.10.2026"; // --Old 1-8-15-22
-		String trndt = "31.03.2026"; // first column - upto < mmmYY
+		String notduefm = "22.11.2026"; // --Old 1-8-15-22
+		String trndt = "30.06.2026"; // first column - upto < mmmYY
 		LocalDate dd = ft.parse(notduefm).toInstant().atZone(ZoneId.systemDefault()).toLocalDate().minusDays(1);
 		Date d3 = Date.from(dd.atStartOfDay(defaultZoneId).toInstant());
 		List<Ledger> led = new ArrayList<Ledger>();
@@ -261,7 +259,7 @@ public class franchisee {
 		// @SuppressWarnings("resource")
 		Map<Integer, Map<Integer, Double>> nested = led.stream().filter(a -> {
 			try {
-				return (a.trndt.after(ft.parse("31.07.2026")) && a.trndt.before(ft.parse("31.10.2026"))
+				return (a.trndt.after(ft.parse("30.09.2026")) && a.trndt.before(ft.parse("31.12.2026"))
 						&& a.getAmount() > 0);
 			} catch (ParseException e) {
 				e.printStackTrace();
@@ -276,9 +274,6 @@ public class franchisee {
 		TreeMap<String, Integer> mh = new TreeMap<>();
 		
 		
-		mh.put("202603", row++);
-		mh.put("202604", row++);
-		mh.put("202605", row++);
 		mh.put("202606", row++);
 		mh.put("202607", row++);
 		mh.put("202608", row++);
@@ -289,7 +284,10 @@ public class franchisee {
 		mh.put("202701", row++);
 		mh.put("202702", row++);
 		mh.put("202703", row++);
-	
+		mh.put("202704", row++);
+		mh.put("202705", row++);
+		mh.put("202706", row++);
+		
 		
 		
 		mh.put("309903", 18); /* not to correct old 15 */
@@ -446,21 +444,21 @@ public class franchisee {
 		TreeMap<Integer, Integer> wh = new TreeMap<Integer, Integer>();
 		
 		
-		wh.put(2026081, row++);
-		wh.put(2026082, row++);
-		wh.put(2026083, row++);
-		wh.put(2026084, row++);
-		
-		wh.put(2026091, row++);
-		wh.put(2026092, row++);
-		wh.put(2026093, row++);
-		wh.put(2026094, row++);
 		
 		wh.put(2026101, row++);
 		wh.put(2026102, row++);
 		wh.put(2026103, row++);
 		wh.put(2026104, row++);
 		
+		wh.put(2026111, row++);
+		wh.put(2026112, row++);
+		wh.put(2026113, row++);
+		wh.put(2026114, row++);
+		
+		wh.put(2026121, row++);
+		wh.put(2026122, row++);
+		wh.put(2026123, row++);
+		wh.put(2026124, row++);
 		
 		XSSFSheet sheet1 = wb.createSheet("Weekwise");
 		r = sheet1.createRow(2);
@@ -571,7 +569,7 @@ public class franchisee {
 		sheet.setColumnHidden(3, true); // zm name column
 		for (int cc = 6; cc < head.length + 1; cc++)
 			sheet.setColumnWidth(cc, (cc < 16) ? 2550 : 2650);
-		for (int a = 13; a < 18; a++)
+		for (int a = 12; a < 18; a++)
 			sheet.setColumnHidden(a, true);
 		sheet1.setColumnWidth(0, 500);
 		sheet1.setColumnWidth(1, 1800);
